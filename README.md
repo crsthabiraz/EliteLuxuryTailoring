@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Tailors - Django + MySQL Project
 
 ## Included Modules
@@ -79,3 +80,6 @@ http://127.0.0.1:8000/django-admin/
 - Admin creates customer orders from admin panel.
 - Customers can register, login, view orders, view order details, and add measurements.
 - Database is MySQL configured from `.env`.
+=======
+# EliteLuxuryTailoring
+>>>>>>> origin/main
