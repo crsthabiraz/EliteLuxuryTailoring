@@ -55,11 +55,12 @@ import os
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('MYSQLDATABASE', 'railway'),
-        'USER': os.environ.get('MYSQLUSER', 'root'),
-        'PASSWORD': os.environ.get('MYSQLPASSWORD', ''),
-        'HOST': os.environ.get('MYSQLHOST', 'localhost'),  # ← This was the bug!
-        'PORT': os.environ.get('MYSQLPORT', '3306'),
+        'NAME': os.environ.get('DB_NAME', 'tailor_website'),
+      'NAME': os.environ.get('DB_NAME', 'tailor_website'),
+    'USER': os.environ.get('DB_USER', 'root'),
+'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+'HOST': os.environ.get('DB_HOST', 'localhost'),
+'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
 

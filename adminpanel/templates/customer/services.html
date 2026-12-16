@@ -53,9 +53,9 @@
           <div class="svc-price-label">Starting at</div>
           {% with latest=s.prices.last %}
             {% if latest %}
-            <div class="svc-price">₹{{ latest.price }}</div>
+            <div class="svc-price">NPR/{{ latest.price }}</div>
             {% else %}
-            <div class="svc-price">₹0</div>
+            <div class="svc-price">NPR/0</div>
             {% endif %}
           {% endwith %}
         </div>

@@ -53,7 +53,7 @@ urlpatterns = [
     # CUSTOMER WEBSITE URLS
     # =========================
     path('site/', views.customer_home, name='customer_home'),
-    path('site/register/', views.customer_register, name='customer_register'),
+  path('login/', views.customer_login, name='customer_login'),
     path('site/login/', views.customer_login, name='customer_login'),
     path('site/logout/', views.customer_logout, name='customer_logout'),
     path('site/dashboard/', views.customer_dashboard, name='customer_dashboard'),

@@ -14,6 +14,18 @@ urlpatterns = [
     path('measurements/men/add/', views.customer_men_measurement_add, name='customer_men_measurement_add'),
     path('measurements/ladies/add/', views.customer_ladies_measurement_add, name='customer_ladies_measurement_add'),
     path('services/', views.customer_services, name='customer_services'),
+    path(
+        'services/<int:service_id>/',
+        views.customer_service_detail,
+        name='customer_service_detail'
+    ),
+    path(
+        'services/<int:service_id>/order/',
+        views.place_order,
+        name='place_order'
+    ),
     path('gallery/', views.customer_gallery, name='customer_gallery'),
     path('contact/', views.customer_contact, name='customer_contact'),
+    path('about/', views.customer_about, name='customer_about'),
+    
 ]

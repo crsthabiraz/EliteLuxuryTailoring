@@ -1,0 +1,349 @@
+
+{% extends 'customer/base.html' %}
+{% block title %}About Us — Elite Luxury Tailoring{% endblock %}
+
+{% block navbar %}
+<nav id="st-navbar">
+    <div class="st-nav-inner">
+        <a class="st-brand" href="{% url 'customer_home' %}">
+            <div class="st-brand-mark">
+                <svg viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19.5 4.5C17.7 2.7 15 2 12 2
+                    9 2 6.3 2.7 4.5 4.5S2 9 2 12
+                    c0 3 .7 5.7 2.5 7.5S9 22 12 22
+                    s5.7-.7 7.5-2.5S22 15 22 12
+                    c0-3-.7-5.7-2.5-7.5z"/>
+                </svg>
+            </div>
+            <span class="st-brand-text">
+                Elite Luxury Tailoring
+            </span>
+        </a>
+
+        <ul class="st-nav-links">
+            <li><a href="{% url 'customer_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'customer_profile' %}">My Profile</a></li>
+            <li><a href="{% url 'customer_my_orders' %}">My Orders</a></li>
+            <li><a href="{% url 'customer_measurements' %}">Measurements</a></li>
+            <li><a href="{% url 'customer_services' %}">Services</a></li>
+            <li><a href="{% url 'customer_about' %}"
+                   class="st-active">About Us</a></li>
+        </ul>
+
+        <div class="st-auth">
+            <a href="{% url 'customer_logout' %}"
+               class="st-btn-logout">Logout</a>
+        </div>
+
+        <button class="st-toggler" id="stToggler"
+                aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+{% endblock navbar %}
+
+{% block content %}
+<style>
+.about-page {
+    color: #25251f;
+    padding-bottom: 70px;
+}
+
+.about-hero {
+    min-height: 390px;
+    background: #20211d;
+    color: #f8f5ed;
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.about-eyebrow {
+    color: #c7ad78;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 24px;
+}
+
+.about-hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.15;
+    margin: 0 0 24px;
+}
+
+.about-hero h1 em {
+    color: #c7ad78;
+    font-weight: 400;
+}
+
+.about-hero p {
+    max-width: 590px;
+    margin: auto;
+    color: #d0cec5;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.about-container {
+    max-width: 1100px;
+    padding: 0 25px;
+    margin: auto;
+}
+
+.about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+    padding: 85px 0;
+}
+
+.about-kicker {
+    color: #a58a56;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.about-story h2,
+.about-values h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.25;
+    font-weight: 400;
+    margin: 0 0 22px;
+}
+
+.about-story h2 em,
+.about-values h2 em {
+    color: #a58a56;
+}
+
+.about-copy {
+    color: #74736c;
+    line-height: 1.95;
+    font-size: 14px;
+}
+
+.about-quote {
+    background: #f1eee6;
+    border-left: 3px solid #b59a66;
+    padding: 35px;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+.about-values {
+    background: #f7f5ef;
+    padding: 70px 30px;
+    text-align: center;
+}
+
+.about-values > p {
+    color: #77766f;
+    line-height: 1.8;
+    max-width: 580px;
+    margin: 0 auto 40px;
+    font-size: 14px;
+}
+
+.about-value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+    text-align: left;
+}
+
+.about-value-card {
+    background: #fff;
+    padding: 30px 25px;
+    border: 1px solid #e9e4d8;
+}
+
+.about-value-number {
+    color: #b59a66;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.about-value-card h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.about-value-card p {
+    color: #77766f;
+    line-height: 1.8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.about-cta {
+    text-align: center;
+    padding: 75px 25px;
+}
+
+.about-cta h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.about-cta p {
+    color: #77766f;
+    margin-bottom: 28px;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .about-hero {
+        padding: 65px 22px;
+        min-height: 330px;
+    }
+
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 0;
+    }
+
+    .about-value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-values {
+        padding: 55px 20px;
+    }
+
+    .about-quote {
+        padding: 25px;
+        font-size: 21px;
+    }
+}
+</style>
+
+<div class="about-page">
+
+    <section class="about-hero">
+        <div>
+            <div class="about-eyebrow">
+                The Art of Personal Tailoring
+            </div>
+            <h1>Elegance is in<br>the <em>Details.</em></h1>
+            <p>
+                We believe a well-made garment is more than
+                clothing. It is a reflection of individuality,
+                confidence and timeless style.
+            </p>
+        </div>
+    </section>
+
+    <div class="about-container">
+        <section class="about-story">
+            <div>
+                <div class="about-kicker">Our Philosophy</div>
+                <h2>Made for you.<br>Defined by <em>craft.</em></h2>
+
+                <p class="about-copy">
+                    At Elite Luxury Tailoring, we believe true
+                    elegance begins with the individual.
+                    Every person has a distinctive style, and
+                    every garment should reflect it.
+                </p>
+
+                <p class="about-copy">
+                    Our approach combines traditional tailoring
+                    knowledge with a thoughtful understanding
+                    of fit, fabric and detail. From the first
+                    measurement to the final fitting, our aim
+                    is to create clothing that feels personal
+                    and looks effortlessly refined.
+                </p>
+
+                <p class="about-copy">
+                    We focus on the details that matter —
+                    proportion, construction, comfort and
+                    finishing — because exceptional style is
+                    never just about appearance.
+                </p>
+            </div>
+
+            <div class="about-quote">
+                “The finest style is not about wearing more.
+                It is about wearing what fits you perfectly.”
+            </div>
+        </section>
+    </div>
+
+    <section class="about-values">
+        <div class="about-kicker">What Defines Us</div>
+        <h2>Our Standard of <em>Excellence</em></h2>
+        <p>
+            Every detail has a purpose. Every garment
+            deserves attention. Every customer deserves
+            a personal experience.
+        </p>
+
+        <div class="about-value-grid">
+            <div class="about-value-card">
+                <div class="about-value-number">01</div>
+                <h3>Precision Fit</h3>
+                <p>
+                    Personal measurements and careful attention
+                    to proportion help create a fit that
+                    complements your body and style.
+                </p>
+            </div>
+
+            <div class="about-value-card">
+                <div class="about-value-number">02</div>
+                <h3>Thoughtful Craft</h3>
+                <p>
+                    We value the small details, from fabric
+                    selection and stitching to finishing
+                    touches that bring a garment together.
+                </p>
+            </div>
+
+            <div class="about-value-card">
+                <div class="about-value-number">03</div>
+                <h3>Timeless Style</h3>
+                <p>
+                    Our philosophy celebrates enduring
+                    elegance, versatile designs and clothing
+                    that goes beyond passing trends.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <div class="about-kicker">Your Style, Your Story</div>
+        <h2>Let’s Create Something <em>Personal.</em></h2>
+        <p>
+            Explore our tailoring services and take the next
+            step towards a more personal wardrobe.
+        </p>
+        <a href="{% url 'customer_services' %}" class="btn-st">
+            Explore Our Services →
+        </a>
+    </section>
+
+</div>
+{% endblock %}
+```

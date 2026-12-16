@@ -419,18 +419,49 @@ def customer_home(request):
     })
 
 
-def customer_services(request):
-    Service.seed_default_services()
+# def customer_services(request):
+#     # Service.seed_default_services()
 
-    q        = request.GET.get('q', '')
-    services = Service.objects.filter(is_active=True).order_by('id')
+#     q        = request.GET.get('q', '')
+#     services = Service.objects.filter(is_active=True).order_by('id')
+
+#     if q:
+#         services = services.filter(
+#             Q(service_name__icontains=q) | Q(gender_type__icontains=q)
+#         )
+
+#     return render(request, 'customer/services.html', {'services': services, 'q': q})
+# def customer_services(request):
+#     return render(request, 'customer/services.html', {
+#         'services': [],
+#         'q': '',
+#     })
+
+# def customer_services(request):
+#     return render(request, 'customer/services_test.html')
+
+def customer_services(request):
+    q = request.GET.get('q', '')
+
+    services = Service.objects.filter(
+        is_active=True
+    ).order_by('id')
 
     if q:
         services = services.filter(
-            Q(service_name__icontains=q) | Q(gender_type__icontains=q)
+            Q(service_name__icontains=q) |
+            Q(gender_type__icontains=q)
         )
 
-    return render(request, 'customer/services.html', {'services': services, 'q': q})
+    return render(
+        request,
+        'customer/services.html',
+        {
+            'services': services,
+            'q': q,
+        }
+    )
+
 
 
 def customer_gallery(request):
@@ -452,6 +483,9 @@ def customer_contact(request):
 
     return render(request, 'customer/contact.html')
 
+
+def customer_about(request):
+    return render(request, 'customer/about.html')
 
 # =============================================================================
 # CUSTOMER WEBSITE — REGISTRATION & LOGIN
